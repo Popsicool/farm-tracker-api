@@ -52,7 +52,8 @@ INSTALLED_APPS = [
     'administration',
     'authentication',
     'notification',
-    'user'
+    'user',
+    'stock'
 ]
 
 MIDDLEWARE = [
@@ -210,15 +211,15 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 MEDIA_URL = 'media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-AWS_ACCESS_KEY_ID = config('AWS_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = config('AWS_SECRET_ACCESS_KEY')
-AWS_STORAGE_BUCKET_NAME = config('AWS_STORAGE_BUCKET_NAME')
-AWS_S3_SIGNATURE_VERSION = 's3v4'
-AWS_S3_REGION_NAME = config('AWS_S3_REGION_NAME')
-AWS_S3_FILE_OVERWRITE = False
-AWS_DEFAULT_ACL = None
-AWS_S3_VERIFY = True
-AWS_QUERYSTRING_AUTH = False   # Disable query parameters in the URL
+# AWS_ACCESS_KEY_ID = config('AWS_ACCESS_KEY_ID')
+# AWS_SECRET_ACCESS_KEY = config('AWS_SECRET_ACCESS_KEY')
+# AWS_STORAGE_BUCKET_NAME = config('AWS_STORAGE_BUCKET_NAME')
+# AWS_S3_SIGNATURE_VERSION = 's3v4'
+# AWS_S3_REGION_NAME = config('AWS_S3_REGION_NAME')
+# AWS_S3_FILE_OVERWRITE = False
+# AWS_DEFAULT_ACL = None
+# AWS_S3_VERIFY = True
+# AWS_QUERYSTRING_AUTH = False   # Disable query parameters in the URL
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
@@ -236,15 +237,15 @@ SWAGGER_SETTINGS = {
     'USE_SESSION_AUTH': False
 }
 
-EMAIL_FROM_USER= config('EMAIL_FROM_USER')
-EMAIL_TO_USER= config('EMAIL_TO_USER')
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = config('EMAIL_HOST')
-SERVER_EMAIL = config('EMAIL_HOST_USER')
-EMAIL_HOST_USER = config('EMAIL_HOST_USER')
-EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
+# EMAIL_FROM_USER= config('EMAIL_FROM_USER')
+# EMAIL_TO_USER= config('EMAIL_TO_USER')
+# EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# EMAIL_HOST = config('EMAIL_HOST')
+# SERVER_EMAIL = config('EMAIL_HOST_USER')
+# EMAIL_HOST_USER = config('EMAIL_HOST_USER')
+# EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+# EMAIL_PORT = 587
+# EMAIL_USE_TLS = True
 
 
 LOGGING_CONFIG = None
@@ -302,4 +303,4 @@ LOGGING = {
 
 logging.config.dictConfig(LOGGING)
 
-PROJECT_NAME_ = config("PROJECT_NAME")
+PROJECT_NAME_ = "farm-tracker-api"

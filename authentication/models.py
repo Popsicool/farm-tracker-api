@@ -49,17 +49,15 @@ class UserManager(BaseUserManager):
         user.save()
         return user
 
-    def create_user(self, firstname, lastname,  email, phone, password=None, **extra_fields):
+    def create_user(self, fullname,  email, phone, password=None, **extra_fields):
         if email is None:
             raise TypeError('Users should have an Email')
-        if firstname is None:
-            raise TypeError('Users should have a Firstname')
-        if lastname is None:
-            raise TypeError('Users should have a Lastname')
+        if fullname is None:
+            raise TypeError('Users should have a fullname')
         if phone is None:
             raise TypeError('Users should have a phone number')
 
-        user = self.model(firstname=firstname, lastname=lastname, email=self.normalize_email(
+        user = self.model(fullname=fullname, email=self.normalize_email(
             email), phone=phone, **extra_fields)
         user.set_password(password)
         user.save()
@@ -78,19 +76,18 @@ class UserManager(BaseUserManager):
 
 
 USER_ROLES = [
-    ("USERS", "General Users"),
+    ("ATTENDANT", "Farm Attendant"),
     ("ADMIN", "Admin users"),
 ]
 
 
 class User(AbstractBaseUser, PermissionsMixin):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    firstname = models.CharField(max_length=255)
-    lastname = models.CharField(max_length=255)
+    fullname = models.CharField(max_length=255)
     email = models.EmailField(max_length=255, unique=True, db_index=True)
     profile_picture = models.ImageField(upload_to=upload_to_profile_pic, null=True, blank=True)
     phone = models.CharField(
-        max_length=255, unique=True, null=True, blank=True)
+        max_length=255, null=True, blank=True)
     is_verified = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
@@ -104,12 +101,12 @@ class User(AbstractBaseUser, PermissionsMixin):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['firstname', 'lastname', 'phone']
+    REQUIRED_FIELDS = ['fullname', 'phone']
 
     objects = UserManager()
 
     def __str__(self):
-        return f"{self.firstname} - {self.phone}"
+        return f"{self.fullname} - {self.phone}"
 
     def tokens(self):
         refresh = RefreshToken.for_user(self)
@@ -132,7 +129,7 @@ class EmailVerification(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.user.firstname} - {self.is_used}"
+        return f"{self.user.fullname} - {self.is_used}"
 
     class Meta:
         db_table = 'EmailVerification'
@@ -147,7 +144,7 @@ class ForgetPasswordToken(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.user.firstname} - {self.is_used}"
+        return f"{self.user.fullname} - {self.is_used}"
 
     class Meta:
         db_table = 'PasswordReset'

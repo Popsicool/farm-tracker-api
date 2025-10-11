@@ -1,8 +1,8 @@
 import requests
 from decouple import config
 
-API_KEY = config('TERMII_API_KEY')
-TERMII_BASE_URL = config('TERMII_BASE_URL')
+API_KEY = "abcdef"
+TERMII_BASE_URL = "https://abc.com"
 
 class SendSMS:
     @staticmethod

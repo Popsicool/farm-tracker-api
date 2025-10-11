@@ -4,8 +4,8 @@ from authentication.models import User, EmailVerification, ForgetPasswordToken
 
 class CustomUser(admin.ModelAdmin):
   
-    list_display = ('id','firstname', 'lastname', 'email', 'role')
-    search_fields =  ('id','firstname', 'lastname', 'email', 'role')
+    list_display = ('id','fullname', 'email', 'role')
+    search_fields =  ('id', 'fullname', 'email', 'role')
 
 
 admin.site.register(User, CustomUser)
