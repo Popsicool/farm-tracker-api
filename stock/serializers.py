@@ -38,9 +38,9 @@ class StockSerializer(serializers.ModelSerializer):
 
 class ExpensesSerializer(serializers.ModelSerializer):
     amount = serializers.DecimalField(max_digits=10, decimal_places=2)
-    note = serializers.CharField(required=False)
+    note = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     supplier = serializers.CharField(max_length=250)
-    receipt = serializers.CharField(max_length=250, required=False)
+    receipt = serializers.CharField(max_length=250, required=False, allow_null=True, allow_blank=True)
     batch = serializers.CharField(read_only=True, source="batch.batch_id")
     batch_id = serializers.UUIDField(write_only=True)
     category = serializers.ChoiceField(choices=[x[0] for x in EXPENSES_CATEGORY])
@@ -63,7 +63,7 @@ class MortalitySerializer(serializers.ModelSerializer):
     new_cost_per_bird = serializers.DecimalField(max_digits=10, decimal_places=2,read_only=True)
     reason = serializers.ChoiceField(choices = [x[0] for x in MORTALITY_REASON])
     time = serializers.ChoiceField(choices = [x[0] for x in MORTALITY_TIME])
-    note = serializers.CharField(required=False)
+    note = serializers.CharField(required=False, allow_null=True, allow_blank=True)
     recorded_by = serializers.CharField(read_only=True, source="recorded_by.fullname")
     created_at = serializers.DateField()
     class Meta:
