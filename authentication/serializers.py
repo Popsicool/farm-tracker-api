@@ -211,8 +211,8 @@ class LoginSerializer(serializers.ModelSerializer):
         user = auth.authenticate(email=email.lower(), password=password)
         if not user:
             raise AuthenticationFailed('Invalid credentials, try again')
-        if user.is_staff:
-            raise AuthenticationFailed('Please use the admin panel')
+        # if user.is_staff:
+        #     raise AuthenticationFailed('Please use the admin panel')
         if not user.is_verified:
             token = User.objects.make_random_password(length=6, allowed_chars=f'0123456789')
             token_expiry = timezone.now() + timedelta(minutes=10)
@@ -229,8 +229,7 @@ class LoginSerializer(serializers.ModelSerializer):
             'id': user.id,
             'email': user.email,
             'tokens': user.tokens,
-            'is_verified': user.is_verified,
-            'bvn_verified': True if user.bvn else False
+            'is_verified': user.is_verified
         }
 
 

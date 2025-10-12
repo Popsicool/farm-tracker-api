@@ -20,6 +20,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path('', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    path('api/v1/stock/', include('stock.urls')),
     path('api/v1/auth/', include('authentication.urls')),
     path('api/v1/admin/', include('administration.urls')),
     path('api/v1/user/', include('user.urls')),

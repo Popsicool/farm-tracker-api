@@ -70,6 +70,7 @@ class Expenses(BaseModel):
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     note = models.TextField(null=True, blank=True)
     supplier = models.CharField(max_length=250)
+    category = models.CharField(max_length=50, choices=EXPENSES_CATEGORY, default=EXPENSES_CATEGORY[0][0])
     batch = models.ForeignKey(Stock, on_delete=models.CASCADE, related_name="stock_expenses")
     receipt = models.CharField(max_length=100, null=True, blank=True)
     def __str__(self):
